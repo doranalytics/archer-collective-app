@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Archer app reset password</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=PT+Serif:ital,wght@0,400;0,700;1,400&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F160C}a:hover{color:#583B1F}
+input:focus,button:focus{outline:2px solid #7E7B46;outline-offset:1px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F0EEEB; color: #1F160C; font-family: 'PT Serif', Georgia, serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <div style="padding: 56px 20px 0; display: flex; align-items: center">
+    <a href="Main.dc.html" aria-label="Back to sign in" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1F160C">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+    </a>
+  </div>
+
+  <div style="flex: 1; padding: 20px 32px 40px; display: flex; flex-direction: column; gap: 20px">
+    <h1 style="margin: 0; font-family: Marcellus, serif; font-weight: 400; font-size: 30px; line-height: 1.15; color: #1F160C">Reset your password</h1>
+
+    <sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+      <p style="margin: 0; font-size: 15px; line-height: 1.5">Enter the email on your membership. We'll send a link to choose a new password.</p>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Email
+        <input type="email" autocomplete="username" placeholder="you@example.com" style="height: 48px; box-sizing: border-box; border: 1px solid #CFC7BB; border-radius: 0; background: #FFFFFF; padding: 0 14px; font-size: 16px">
+      </label>
+      <button type="button" onClick="{{send}}" style="height: 52px; border: 0; border-radius: 40px; background: #1F160C; color: #F0EEEB; font-family: 'PT Serif', Georgia, serif; font-size: 13px; letter-spacing: 0.14em; cursor: pointer">SEND RESET LINK</button>
+    </sc-if>
+
+    <sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+      <div style="background: #FFFFFF; border: 1px solid #CFC7BB; border-radius: 0; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+        <span style="font-family: Marcellus, serif; font-size: 20px; color: #1F160C">Check your email</span>
+        <span style="font-size: 15px; line-height: 1.5">If that email belongs to a member, a reset link is on its way. It works for 30 minutes.</span>
+      </div>
+      <a href="Main.dc.html" style="height: 52px; border-radius: 40px; border: 1px solid #1F160C; color: #1F160C; display: flex; align-items: center; justify-content: center; font-size: 13px; letter-spacing: 0.14em; text-decoration: none">BACK TO SIGN IN</a>
+    </sc-if>
+
+    <p style="margin: auto 0 0; font-size: 14px; line-height: 1.5; text-align: center">Lost access to your phone too? <a href="#">Contact the club admin</a></p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sent: false }; }
+  renderVals() {
+    return { sent: this.state.sent, notSent: !this.state.sent, send: () => this.setState({ sent: true }) };
+  }
+}
+</script>
+</body>
+</html>

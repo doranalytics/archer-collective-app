@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sold out and waitlist</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=PT+Serif:ital,wght@0,400;0,700;1,400&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F160C}a:hover{color:#583B1F}
+input:focus,select:focus,textarea:focus,button:focus{outline:2px solid #7E7B46;outline-offset:1px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F0EEEB; color: #1F160C; font-family: 'PT Serif', Georgia, serif; display: flex; flex-direction: column; overflow: hidden; position: relative">
+  <div style="padding: 52px 16px 4px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0">
+    <a href="Experiences.dc.html" aria-label="Back to experiences" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1F160C"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    
+  </div>
+  <main style="flex: 1; min-height: 0; overflow-y: auto; padding: 0 24px 24px; display: flex; flex-direction: column; gap: 18px">
+    <div data-picture-slot style="width: 100%; height: 200px; background: #2E2A24; color: #C9C2B6; font-size: 12px; display: flex; align-items: flex-start; justify-content: flex-end; padding: 10px; box-sizing: border-box; flex-shrink: 0">Event photo</div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 11px; letter-spacing: 0.18em; color: #6E6B3C">OUTDOOR ADVENTURE &amp; NATURE · LOS ANGELES</span>
+      <h1 style="margin: 0; font-family: Marcellus, serif; font-weight: 400; font-size: 28px; line-height: 1.1">[Experience name]</h1>
+      <span style="font-size: 14px; color: #6E6B3C">Sat [Feb 21] · 9:00 AM PT · [Venue]</span>
+    </div>
+    <sc-if value="{{notOn}}" hint-placeholder-val="{{ true }}">
+      <div style="border-top: 1px solid #CFC7BB; border-bottom: 1px solid #CFC7BB; padding: 16px 0; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-family: Marcellus, serif; font-size: 21px">This experience is full</span>
+        <span style="font-size: 14px; line-height: 1.5">Join the waitlist and we’ll notify you the moment a spot opens. You’re only charged if you claim it.</span>
+      </div>
+      <button type="button" onClick="{{join}}" style="height: 52px; border: 0; border-radius: 40px; background: #1F160C; color: #F0EEEB; font-family: 'PT Serif', Georgia, serif; font-size: 13px; letter-spacing: 0.14em; cursor: pointer">JOIN THE WAITLIST</button>
+    </sc-if>
+    <sc-if value="{{on}}" hint-placeholder-val="{{ false }}">
+      <div style="border-top: 1px solid #CFC7BB; border-bottom: 1px solid #CFC7BB; padding: 16px 0; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 11px; letter-spacing: 0.18em; color: #6E6B3C">YOU’RE ON THE WAITLIST</span>
+        <span style="font-family: Marcellus, serif; font-size: 34px">#[3]</span>
+        <span style="font-size: 14px; line-height: 1.5">If a spot opens, we’ll send a notification and you’ll have [2 hours] to claim it before it goes to the next member.</span>
+      </div>
+      <a href="SpotOpen.dc.html" style="font-size: 13px; color: #6E6B3C; text-align: center">Preview: a spot opens</a>
+      <button type="button" onClick="{{leave}}" style="align-self: center; min-height: 44px; border: 0; background: transparent; font-family: 'PT Serif', Georgia, serif; font-size: 14px; text-decoration: underline; color: #1F160C; cursor: pointer">Leave the waitlist</button>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { on: false }; }
+  renderVals() {
+    return { on: this.state.on, notOn: !this.state.on, join: () => this.setState({ on: true }), leave: () => this.setState({ on: false }) };
+  }
+}
+</script>
+</body>
+</html>

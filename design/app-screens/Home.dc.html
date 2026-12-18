@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Archer app home shell</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=PT+Serif:ital,wght@0,400;0,700;1,400&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F160C}a:hover{color:#583B1F}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F0EEEB; color: #1F160C; font-family: 'PT Serif', Georgia, serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="padding: 56px 24px 16px; display: flex; justify-content: space-between; align-items: center">
+    <span style="font-family: Marcellus, serif; font-size: 20px; letter-spacing: 0.28em">ARCHER</span>
+    <a href="Profile.dc.html" aria-label="My profile" style="width: 44px; height: 44px; border-radius: 50%; background: #C8C59E; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 12px">[AB]</a>
+  </header>
+
+  <main style="flex: 1; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 22px; overflow: hidden">
+    <h1 style="margin: 0; font-family: Marcellus, serif; font-weight: 400; font-size: 34px; line-height: 1.08">Good evening, [First name]</h1>
+    <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #CFC7BB; padding-bottom: 14px">
+      <span style="font-size: 11px; letter-spacing: 0.18em; color: #6E6B3C">THIS QUARTER</span>
+      <span style="font-family: Marcellus, serif; font-size: 22px">0 <span style="color: #6E6B3C">of 3 attended</span></span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h2 style="margin: 0; font-weight: 400; font-size: 11px; letter-spacing: 0.18em; color: #6E6B3C">MY RESERVATIONS</h2>
+      <div style="padding: 22px 0; border-bottom: 1px solid #CFC7BB; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-family: Marcellus, serif; font-size: 20px">Nothing reserved yet</span>
+        <span style="font-size: 14px; line-height: 1.5; color: #6E6B3C">Your upcoming experiences will show here once you reserve a spot.</span>
+      </div>
+    </div>
+    <a href="Experiences.dc.html" style="align-self: center; margin-top: 8px; background: #1F160C; color: #F0EEEB; border-radius: 40px; padding: 14px 28px; font-size: 13px; letter-spacing: 0.14em; text-decoration: none">EXPLORE EXPERIENCES</a>
+  </main>
+
+  <nav aria-label="Main" style="border-top: 1px solid #CFC7BB; padding: 8px 24px 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: center; font-size: 11px; letter-spacing: 0.18em">
+    <a href="Home.dc.html" style="color: #6E6B3C; text-decoration: none; min-height: 44px; display: flex; align-items: center; justify-content: center">HOME</a>
+    <a href="Feed.dc.html" style="color: #6E6B3C; text-decoration: none; min-height: 44px; display: flex; align-items: center; justify-content: center">FEED</a>
+    <a href="Menu.dc.html" style="color: #6E6B3C; text-decoration: none; min-height: 44px; display: flex; align-items: center; justify-content: center">MENU</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

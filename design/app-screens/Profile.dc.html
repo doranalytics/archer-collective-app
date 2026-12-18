@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My profile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=PT+Serif:ital,wght@0,400;0,700;1,400&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F160C}a:hover{color:#583B1F}
+input:focus,select:focus,textarea:focus,button:focus{outline:2px solid #7E7B46;outline-offset:1px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F0EEEB; color: #1F160C; font-family: 'PT Serif', Georgia, serif; display: flex; flex-direction: column; overflow: hidden; position: relative">
+  <div style="padding: 52px 16px 4px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0">
+    <a href="Menu.dc.html" aria-label="Back to Menu" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1F160C"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <a href="EditProfile.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 8px; font-size: 13px; letter-spacing: 0.14em">EDIT</a>
+  </div>
+  <main style="flex: 1; min-height: 0; overflow-y: auto; padding: 12px 24px 24px; display: flex; flex-direction: column; gap: 18px">
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding-bottom: 6px">
+      <div data-picture-slot style="width: 112px; height: 112px; border-radius: 50%; background: #C8C59E; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #1F160C">Your photo</div>
+      <h1 style="margin: 0; font-family: Marcellus, serif; font-weight: 400; font-size: 30px; line-height: 1.1">[First] [Last]</h1>
+      <span style="font-size: 11px; letter-spacing: 0.18em; color: #6E6B3C">MEMBER SINCE [2026] · VERIFIED</span>
+    </div>
+    <div style="display: flex; flex-direction: column">
+      <div style="display: flex; flex-direction: column; gap: 3px; padding: 12px 0; border-bottom: 1px solid #CFC7BB">
+        <span style="font-size: 11px; letter-spacing: 0.18em; color: #6E6B3C">HOME CITIES</span>
+        <span style="font-size: 15px; line-height: 1.45">Los Angeles · [Second city]</span><span style="font-size: 13px; color: #6E6B3C">You see experiences in these chapters</span>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-weight: 400; font-size: 11px; letter-spacing: 0.18em; color: #6E6B3C">INTERESTS</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="background: transparent; color: #1F160C; border: 1px solid #CFC7BB; border-radius: 40px; padding: 7px 14px; font-size: 13px">Arts, culture &amp; ideas</span><span style="background: transparent; color: #1F160C; border: 1px solid #CFC7BB; border-radius: 40px; padding: 7px 14px; font-size: 13px">Food, dining &amp; conversation</span><span style="background: transparent; color: #1F160C; border: 1px solid #CFC7BB; border-radius: 40px; padding: 7px 14px; font-size: 13px">Outdoor adventure &amp; nature</span></div>
+    </div>
+    <div style="background: #E4DFD7; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+      <span style="display: flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: 0.18em; color: #6E6B3C"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="1"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>DIETARY AND ACCESSIBILITY</span>
+      <span style="font-size: 15px">[Vegetarian · no shellfish]</span>
+      <span style="font-size: 13px; color: #6E6B3C; line-height: 1.4">Only Gina and event venues see this. Never other members.</span>
+    </div>
+    <div style="display: flex; flex-direction: column; border-top: 1px solid #CFC7BB">
+      <a href="Privacy.dc.html" style="border-bottom: 1px solid #CFC7BB; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-decoration: none; color: #1F160C; font-size: 15px"><span>Privacy</span><span style="display: flex; align-items: center; gap: 8px"><span style="font-size: 14px; color: #6E6B3C">Visible in roster</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6E6B3C" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span></a>
+      <a href="Roster.dc.html" style="min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-decoration: none; color: #1F160C; font-size: 15px"><span>Member roster</span><span style="display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6E6B3C" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span></a>
+    </div>
+  </main>
+  <nav aria-label="Main" style="border-top: 1px solid #CFC7BB; padding: 8px 24px 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: center; font-size: 11px; letter-spacing: 0.18em; flex-shrink: 0">
+    <a href="Home.dc.html" style="color: #6E6B3C; text-decoration: none; min-height: 44px; display: flex; align-items: center; justify-content: center">HOME</a>
+    <a href="Feed.dc.html" style="color: #6E6B3C; text-decoration: none; min-height: 44px; display: flex; align-items: center; justify-content: center">FEED</a>
+    <a href="Menu.dc.html" aria-current="page" style="color: #1F160C; text-decoration: underline; text-decoration-color: #7E7B46; text-decoration-thickness: 2px; text-underline-offset: 6px; min-height: 44px; display: flex; align-items: center; justify-content: center">MENU</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

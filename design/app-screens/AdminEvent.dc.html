@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin new experience</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=PT+Serif:ital,wght@0,400;0,700;1,400&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F160C}a:hover{color:#583B1F}
+input:focus,select:focus,textarea:focus,button:focus{outline:2px solid #7E7B46;outline-offset:1px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F0EEEB; color: #1F160C; font-family: 'PT Serif', Georgia, serif; display: flex; flex-direction: column; overflow: hidden; position: relative">
+  <div style="padding: 52px 16px 4px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0">
+    <a href="Experiences.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1F160C"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <span style="font-size: 11px; letter-spacing: 0.18em; color: #6E6B3C; border: 1px solid #7E7B46; padding: 6px 10px; margin-right: 8px">ADMIN</span>
+  </div>
+  <main style="flex: 1; min-height: 0; overflow-y: auto; padding: 0 24px 24px; display: flex; flex-direction: column; gap: 16px">
+    <h1 style="margin: 0; font-family: Marcellus, serif; font-weight: 400; font-size: 30px; line-height: 1.1">New experience</h1>
+    <div data-picture-slot style="width: 100%; height: 140px; background: #2E2A24; color: #C9C2B6; font-size: 12px; display: flex; align-items: flex-start; justify-content: flex-end; padding: 10px; box-sizing: border-box; flex-shrink: 0">Cover photo · tap to add</div>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Title
+      <input type="text" placeholder="e.g. [Experience name]" style="height: 48px; box-sizing: border-box; border: 1px solid #CFC7BB; border-radius: 0; background: #FFFFFF; padding: 0 14px; font-family: 'PT Serif', Georgia, serif; font-size: 16px; color: #1F160C; width: 100%">
+    </label>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Chapter
+      <select style="height: 48px; box-sizing: border-box; border: 1px solid #CFC7BB; border-radius: 0; background: #FFFFFF; padding: 0 14px; font-family: 'PT Serif', Georgia, serif; font-size: 16px; color: #1F160C; width: 100%; appearance: auto"><option>Los Angeles</option><option>[Second city]</option></select>
+    </label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Category
+      <select style="height: 48px; box-sizing: border-box; border: 1px solid #CFC7BB; border-radius: 0; background: #FFFFFF; padding: 0 14px; font-family: 'PT Serif', Georgia, serif; font-size: 16px; color: #1F160C; width: 100%; appearance: auto"><option>Arts, culture &amp; ideas</option><option>Food, dining &amp; conversation</option><option>Travel &amp; discovery</option><option>Outdoor adventure &amp; nature</option><option>Health, fitness &amp; longevity</option><option>Learning &amp; thought leadership</option><option>Philanthropy &amp; service</option><option>Intimate gatherings &amp; friendship</option><option>Music &amp; performance</option><option>Other</option></select>
+    </label>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Date
+      <input type="date" placeholder="" style="height: 48px; box-sizing: border-box; border: 1px solid #CFC7BB; border-radius: 0; background: #FFFFFF; padding: 0 14px; font-family: 'PT Serif', Georgia, serif; font-size: 16px; color: #1F160C; width: 100%">
+    </label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Start time
+      <input type="time" placeholder="" style="height: 48px; box-sizing: border-box; border: 1px solid #CFC7BB; border-radius: 0; background: #FFFFFF; padding: 0 14px; font-family: 'PT Serif', Georgia, serif; font-size: 16px; color: #1F160C; width: 100%"><span style="font-weight: 400; font-size: 12px; color: #6E6B3C">In the chapter’s time (PT)</span>
+    </label>
+    </div>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Venue
+      <input type="text" placeholder="Venue name" style="height: 48px; box-sizing: border-box; border: 1px solid #CFC7BB; border-radius: 0; background: #FFFFFF; padding: 0 14px; font-family: 'PT Serif', Georgia, serif; font-size: 16px; color: #1F160C; width: 100%">
+    </label>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Address
+      <input type="text" placeholder="Street address" style="height: 48px; box-sizing: border-box; border: 1px solid #CFC7BB; border-radius: 0; background: #FFFFFF; padding: 0 14px; font-family: 'PT Serif', Georgia, serif; font-size: 16px; color: #1F160C; width: 100%">
+    </label>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Ticket price ($)
+      <input type="number" placeholder="[0]" style="height: 48px; box-sizing: border-box; border: 1px solid #CFC7BB; border-radius: 0; background: #FFFFFF; padding: 0 14px; font-family: 'PT Serif', Georgia, serif; font-size: 16px; color: #1F160C; width: 100%">
+    </label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Capacity
+      <input type="number" placeholder="[20]" style="height: 48px; box-sizing: border-box; border: 1px solid #CFC7BB; border-radius: 0; background: #FFFFFF; padding: 0 14px; font-family: 'PT Serif', Georgia, serif; font-size: 16px; color: #1F160C; width: 100%">
+    </label>
+    </div>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Dress code
+      <input type="text" placeholder="e.g. Cocktail attire" style="height: 48px; box-sizing: border-box; border: 1px solid #CFC7BB; border-radius: 0; background: #FFFFFF; padding: 0 14px; font-family: 'PT Serif', Georgia, serif; font-size: 16px; color: #1F160C; width: 100%">
+    </label>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Cancel by
+      <select style="height: 48px; box-sizing: border-box; border: 1px solid #CFC7BB; border-radius: 0; background: #FFFFFF; padding: 0 14px; font-family: 'PT Serif', Georgia, serif; font-size: 16px; color: #1F160C; width: 100%; appearance: auto"><option>48 hours before</option><option>24 hours before</option><option>7 days before</option><option>No cancellations</option></select>
+    </label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Refund
+      <select style="height: 48px; box-sizing: border-box; border: 1px solid #CFC7BB; border-radius: 0; background: #FFFFFF; padding: 0 14px; font-family: 'PT Serif', Georgia, serif; font-size: 16px; color: #1F160C; width: 100%; appearance: auto"><option>Full refund</option><option>50% refund</option><option>No refund</option></select>
+    </label>
+    </div>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Description
+      <textarea rows="4" style="box-sizing: border-box; border: 1px solid #CFC7BB; border-radius: 0; background: #FFFFFF; padding: 12px 14px; font-family: inherit; font-size: 16px; color: #1F160C; width: 100%; resize: none"></textarea>
+    </label>
+  </main>
+  <div style="flex-shrink: 0; border-top: 1px solid #CFC7BB; padding: 14px 24px 30px; display: flex; flex-direction: column; gap: 10px; background: #F0EEEB">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <a href="#" style="height: 52px; box-sizing: border-box; border-radius: 40px; background: transparent; color: #1F160C; border: 1px solid #1F160C; display: flex; align-items: center; justify-content: center; font-size: 13px; letter-spacing: 0.14em; text-decoration: none; flex-shrink: 0">SAVE DRAFT</a>
+      <a href="EventDetail.dc.html" style="height: 52px; box-sizing: border-box; border-radius: 40px; background: #1F160C; color: #F0EEEB; border: 1px solid #1F160C; display: flex; align-items: center; justify-content: center; font-size: 13px; letter-spacing: 0.14em; text-decoration: none; flex-shrink: 0">PUBLISH</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

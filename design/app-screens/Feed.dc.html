@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Archer app feed shell</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=PT+Serif:ital,wght@0,400;0,700;1,400&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F160C}a:hover{color:#583B1F}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F0EEEB; color: #1F160C; font-family: 'PT Serif', Georgia, serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="padding: 56px 24px 16px; display: flex; flex-direction: column; gap: 16px; border-bottom: 1px solid #CFC7BB">
+    <h1 style="margin: 0; font-family: Marcellus, serif; font-weight: 400; font-size: 32px; color: #1F160C">Feed</h1>
+    <div role="group" aria-label="Filter the feed" style="display: flex; gap: 8px; flex-wrap: wrap">
+      <sc-for list="{{filters}}" as="f" hint-placeholder-count="3">
+        <button type="button" aria-pressed="{{f.on}}" onClick="{{f.pick}}" style="{{f.style}}">{{f.label}}</button>
+      </sc-for>
+    </div>
+  </header>
+
+  <main style="flex: 1; padding: 24px; display: flex; flex-direction: column; gap: 14px; overflow: hidden">
+    <sc-for list="{{skeletons}}" as="s" hint-placeholder-count="2">
+      <div aria-hidden="true" style="background: #FFFFFF; border: 1px solid #CFC7BB; border-radius: 0; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+        <div style="height: 120px; border-radius: 0; background: #E4DFD7"></div>
+        <div style="height: 14px; width: 70%; border-radius: 4px; background: #E4DFD7"></div>
+        <div style="height: 12px; width: 45%; border-radius: 4px; background: #E4DFD7"></div>
+      </div>
+    </sc-for>
+    <p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5; text-align: center">{{emptyText}}</p>
+  </main>
+
+  <nav aria-label="Main" style="border-top: 1px solid #CFC7BB; padding: 8px 24px 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: center; font-size: 11px; letter-spacing: 0.18em">
+    <a href="Home.dc.html" style="color: #6E6B3C; text-decoration: none; min-height: 44px; display: flex; align-items: center; justify-content: center">HOME</a>
+    <a href="Feed.dc.html" style="color: #6E6B3C; text-decoration: none; min-height: 44px; display: flex; align-items: center; justify-content: center">FEED</a>
+    <a href="Menu.dc.html" style="color: #6E6B3C; text-decoration: none; min-height: 44px; display: flex; align-items: center; justify-content: center">MENU</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { f: 'all' }; }
+  renderVals() {
+    const chip = 'min-height: 44px; padding: 0 18px; border-radius: 40px; font-family: \'PT Serif\', Georgia, serif; font-size: 14px; cursor: pointer; ';
+    const list = [
+      { id: 'all', label: 'All', empty: 'Events and club letters for your chapters will appear here.' },
+      { id: 'events', label: 'Events', empty: 'New experiences in your chapters will appear here.' },
+      { id: 'letters', label: 'Club letters', empty: 'Gina\u2019s club letters will appear here.' }
+    ];
+    const cur = list.find((x) => x.id === this.state.f);
+    return {
+      emptyText: cur.empty,
+      skeletons: [1, 2],
+      filters: list.map((x) => ({
+        label: x.label,
+        on: x.id === this.state.f,
+        pick: () => this.setState({ f: x.id }),
+        style: chip + (x.id === this.state.f ? 'background: #1F160C; color: #F0EEEB; border: 1px solid #1F160C' : 'background: transparent; color: #1F160C; border: 1px solid #CFC7BB')
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

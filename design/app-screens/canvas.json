@@ -1,0 +1,383 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-18T19:30:00Z"
+ },
+ "title": "Archer app screens",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "1.1 Sign in",
+   "is_interactive": true
+  },
+  "Verify.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "1.2 Enter your code",
+   "is_interactive": true
+  },
+  "Reset.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "1.3 Reset password",
+   "is_interactive": true
+  },
+  "Home.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "1.4 Home (shell)",
+   "is_interactive": true
+  },
+  "Feed.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "1.5 Feed (shell)",
+   "is_interactive": true
+  },
+  "Menu.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "1.6 Menu (shell)",
+   "is_interactive": true
+  },
+  "Profile.dc.html": {
+   "x": 0,
+   "y": 1700,
+   "w": 390,
+   "h": 844,
+   "title": "2.1 My profile",
+   "is_interactive": true
+  },
+  "EditProfile.dc.html": {
+   "x": 470,
+   "y": 1700,
+   "w": 390,
+   "h": 844,
+   "title": "2.2 Edit profile",
+   "is_interactive": true
+  },
+  "Privacy.dc.html": {
+   "x": 940,
+   "y": 1700,
+   "w": 390,
+   "h": 844,
+   "title": "2.3 Privacy",
+   "is_interactive": true
+  },
+  "Roster.dc.html": {
+   "x": 1410,
+   "y": 1700,
+   "w": 390,
+   "h": 844,
+   "title": "2.4 Member roster",
+   "is_interactive": true
+  },
+  "MemberProfile.dc.html": {
+   "x": 1880,
+   "y": 1700,
+   "w": 390,
+   "h": 844,
+   "title": "2.5 Another member",
+   "is_interactive": true
+  },
+  "Experiences.dc.html": {
+   "x": 0,
+   "y": 3400,
+   "w": 390,
+   "h": 844,
+   "title": "3.1 Upcoming experiences",
+   "is_interactive": true
+  },
+  "EventDetail.dc.html": {
+   "x": 470,
+   "y": 3400,
+   "w": 390,
+   "h": 844,
+   "title": "3.2 Event detail",
+   "is_interactive": true
+  },
+  "Calendar.dc.html": {
+   "x": 940,
+   "y": 3400,
+   "w": 390,
+   "h": 844,
+   "title": "3.3 My reservations calendar",
+   "is_interactive": true
+  },
+  "AdminEvent.dc.html": {
+   "x": 1410,
+   "y": 3400,
+   "w": 390,
+   "h": 844,
+   "title": "3.4 Admin: new experience",
+   "is_interactive": true
+  },
+  "Reserve.dc.html": {
+   "x": 0,
+   "y": 5100,
+   "w": 390,
+   "h": 844,
+   "title": "4.1 Reserve and pay",
+   "is_interactive": true
+  },
+  "Confirmed.dc.html": {
+   "x": 470,
+   "y": 5100,
+   "w": 390,
+   "h": 844,
+   "title": "4.2 You’re going",
+   "is_interactive": true
+  },
+  "SoldOut.dc.html": {
+   "x": 940,
+   "y": 5100,
+   "w": 390,
+   "h": 844,
+   "title": "4.3 Full: join the waitlist",
+   "is_interactive": true
+  },
+  "SpotOpen.dc.html": {
+   "x": 1410,
+   "y": 5100,
+   "w": 390,
+   "h": 844,
+   "title": "4.4 A spot opened",
+   "is_interactive": true
+  },
+  "ReservationDetail.dc.html": {
+   "x": 1880,
+   "y": 5100,
+   "w": 390,
+   "h": 844,
+   "title": "4.5 My reservation",
+   "is_interactive": true
+  },
+  "Receipt.dc.html": {
+   "x": 2350,
+   "y": 5100,
+   "w": 390,
+   "h": 844,
+   "title": "4.6 Receipt",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Verify.dc.html",
+  "Reset.dc.html",
+  "Home.dc.html",
+  "Feed.dc.html",
+  "Menu.dc.html",
+  "Profile.dc.html",
+  "EditProfile.dc.html",
+  "Privacy.dc.html",
+  "Roster.dc.html",
+  "MemberProfile.dc.html",
+  "Experiences.dc.html",
+  "EventDetail.dc.html",
+  "Calendar.dc.html",
+  "AdminEvent.dc.html",
+  "Reserve.dc.html",
+  "Confirmed.dc.html",
+  "SoldOut.dc.html",
+  "SpotOpen.dc.html",
+  "ReservationDetail.dc.html",
+  "Receipt.dc.html"
+ ],
+ "notes": {
+  "title": {
+   "x": 0,
+   "y": -300,
+   "text": "Set 1 · Secure sign-in and app shell",
+   "kind": "title1",
+   "maxW": 2740
+  },
+  "nMain": {
+   "x": 0,
+   "y": 920,
+   "w": 390,
+   "text": "Members only. No sign-up here: accounts are created when Gina approves an application on archer-collective.com. Same screen for Members and the Admin.",
+   "fill": "gray"
+  },
+  "nVerify": {
+   "x": 470,
+   "y": 920,
+   "w": 390,
+   "text": "Every sign-in asks for a 6-digit code sent by text message. Members can trust a device for 30 days. If they lose their phone, they contact the club admin.",
+   "fill": "gray"
+  },
+  "nReset": {
+   "x": 940,
+   "y": 920,
+   "w": 390,
+   "text": "Always says the same thing whether or not the email has an account, so nobody can use it to find out who is a member.",
+   "fill": "gray"
+  },
+  "nHome": {
+   "x": 1410,
+   "y": 920,
+   "w": 390,
+   "text": "The shell: header, bottom nav (Home · Feed · Menu) and empty states. Real content arrives in later sets (reservations, quarter progress).",
+   "fill": "gray"
+  },
+  "nFeed": {
+   "x": 1880,
+   "y": 920,
+   "w": 390,
+   "text": "Feed shell with the filter row. Starts with Events and Club letters; member ideas come in Phase 2.",
+   "fill": "gray"
+  },
+  "nMenu": {
+   "x": 2350,
+   "y": 920,
+   "w": 390,
+   "text": "Every Menu destination from the plan, as rows. Each becomes its own screen in later sets. Sign out lives here.",
+   "fill": "gray"
+  },
+  "tset2": {
+   "x": 0,
+   "y": 1400,
+   "text": "Set 2 · Profiles, privacy and roster",
+   "kind": "title1",
+   "maxW": 2270
+  },
+  "nProfile": {
+   "x": 0,
+   "y": 2620,
+   "w": 390,
+   "text": "Opened from the photo on Home or the top of Menu. Dietary and accessibility notes sit in a private box: only Gina and venues see them.",
+   "fill": "gray"
+  },
+  "nEditProfile": {
+   "x": 470,
+   "y": 2620,
+   "w": 390,
+   "text": "Photo, name, home cities (which chapters you see) and interests from Gina’s 10 categories. Tap an interest to toggle it.",
+   "fill": "gray"
+  },
+  "nPrivacy": {
+   "x": 940,
+   "y": 2620,
+   "w": 390,
+   "text": "Members choose what others see (photo, cities, interests) and can hide from the roster.",
+   "fill": "gray"
+  },
+  "nRoster": {
+   "x": 1410,
+   "y": 2620,
+   "w": 390,
+   "text": "Members only. Search and filter by chapter. Hidden members never appear. No public directory, no matching.",
+   "fill": "gray"
+  },
+  "nMemberProfile": {
+   "x": 1880,
+   "y": 2620,
+   "w": 390,
+   "text": "Shows only what that member shares. Report a concern or block, both private to Gina. No messaging at launch.",
+   "fill": "gray"
+  },
+  "tset3": {
+   "x": 0,
+   "y": 3100,
+   "text": "Set 3 · Experiences and calendar",
+   "kind": "title1",
+   "maxW": 1800
+  },
+  "nExperiences": {
+   "x": 0,
+   "y": 4320,
+   "w": 390,
+   "text": "Opened from Explore experiences on Home. Chapter chips come from the member’s home cities. Every time is the event city’s local time.",
+   "fill": "gray"
+  },
+  "nEventDetail": {
+   "x": 470,
+   "y": 4320,
+   "w": 390,
+   "text": "Date and time in the city’s time zone, venue with map, dress code, cancellation rule, spots left, opted-in attendees plus a count. Reserve sits at the bottom.",
+   "fill": "gray"
+  },
+  "nCalendar": {
+   "x": 940,
+   "y": 4320,
+   "w": 390,
+   "text": "Month view with reserved days marked, and the list of what’s coming up. Opened from Menu.",
+   "fill": "gray"
+  },
+  "nAdminEvent": {
+   "x": 1410,
+   "y": 4320,
+   "w": 390,
+   "text": "Only Gina sees this. Chapter, category, date and time in the chapter’s time zone, venue, price, capacity, dress code and a per-event cancellation and refund rule.",
+   "fill": "gray"
+  },
+  "tset4": {
+   "x": 0,
+   "y": 4800,
+   "text": "Set 4 · Reservations, payments and waitlist",
+   "kind": "title1",
+   "maxW": 2740
+  },
+  "nReserve": {
+   "x": 0,
+   "y": 6020,
+   "w": 390,
+   "text": "Member only, no guests. Saved card through Stripe. Attendee-list name is opt-in per reservation, off by default. The event’s cancellation rule is shown before paying.",
+   "fill": "gray"
+  },
+  "nConfirmed": {
+   "x": 470,
+   "y": 6020,
+   "w": 390,
+   "text": "Confirmation with Add to my calendar. Reminds the member that check-in is what counts toward the 3 per quarter.",
+   "fill": "gray"
+  },
+  "nSoldOut": {
+   "x": 940,
+   "y": 6020,
+   "w": 390,
+   "text": "Tap Join to see the waitlist state with the member’s place in line. Not charged unless they claim a spot.",
+   "fill": "gray"
+  },
+  "nSpotOpen": {
+   "x": 1410,
+   "y": 6020,
+   "w": 390,
+   "text": "Where the waitlist notification lands. A claim window (placeholder: 2 hours) before it passes to the next member.",
+   "fill": "gray"
+  },
+  "nReservationDetail": {
+   "x": 1880,
+   "y": 6020,
+   "w": 390,
+   "text": "Change the attendee-list opt-in, add to calendar, see the receipt, and cancel with the refund spelled out. Tap Cancel to see the confirm and done states.",
+   "fill": "gray"
+  },
+  "nReceipt": {
+   "x": 2350,
+   "y": 6020,
+   "w": 390,
+   "text": "A receipt for every ticket. Also feeds the monthly statement (Milestone 6).",
+   "fill": "gray"
+  }
+ },
+ "designSystems": []
+}

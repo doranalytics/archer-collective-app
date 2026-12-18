@@ -1,52 +1,59 @@
-# Archer Collective app: local backend (demo data)
+# The Archer Collective · member app
 
-A local SQLite database full of fake data for the Archer Collective member app demo.
-Nothing here is real: names, emails, phones, events and payments are invented, and photos are free placeholder portraits from randomuser.me.
+Everything built so far for The Archer Collective's member app: a clickable demo, a local SQLite database full of fake data, the screen designs, the brand logos, and the decisions made along the way.
 
-## Use it
+- **Live demo (no login):** https://archer-demo.vercel.app
+- **Demo database, read-only:** https://archer-demo.vercel.app/data
+- **Starting with Claude Code?** Open [`docs/START-HERE.md`](docs/START-HERE.md).
+
+Nothing in this repo is real member data. Every name, photo, event and payment is invented, and the profile photos are free placeholder portraits from randomuser.me.
+
+## What's in here
+
+| Folder | What it is |
+| --- | --- |
+| `demo/` | The clickable demo app (plain HTML, CSS and JavaScript, no build step). This is what's live on Vercel. |
+| `db/` | `schema.sql` (the database design) and `archer.db` (SQLite, filled with fake data). |
+| `scripts/` | `seed.mjs` rebuilds the database. `export-demo.mjs` and `export-tables.mjs` copy it into the demo. |
+| `public/avatars/` | Placeholder profile photos used by the seed data. |
+| `brand/logos/` | Gina's logos: the arch "A" mark and "The Archer Collective" wordmark, in black and ivory, full size and trimmed. |
+| `design/app-screens/` | Source of the 21 designed app screens (sign-in through receipts), with notes on each. |
+| `design/brand-file/` | The brand board, the rebuilt website home page, and the five style directions that were explored. |
+| `docs/` | The project brief, the decisions so far, the screen list, and what's left to build. |
+
+## Run it on your computer
+
+You need Node.js 22.13 or newer.
 
 ```bash
-npm run seed      # rebuild db/archer.db from scratch (same data every run)
-npm run db        # open it in the sqlite3 shell
+npm run seed                                   # rebuild db/archer.db (same fake data every time)
+node --no-warnings scripts/export-demo.mjs     # copy the data and photos into demo/
+node --no-warnings scripts/export-tables.mjs   # refresh the /data table browser
+npx serve demo                                 # open the demo at http://localhost:3000
 ```
 
-Needs Node 22.13+ (uses the built-in `node:sqlite`, no packages to install).
+## Deploy the demo to Vercel
 
-- Database: `db/archer.db`
-- Schema: `db/schema.sql`
-- Seed: `scripts/seed.mjs` ("today" is fixed at 2026-12-18 so the data always looks current for the demo)
-- Profile photos: `public/avatars/*.jpg` (path stored in `members.avatar_path`)
+```bash
+cd demo
+npx vercel@latest deploy --prod
+```
 
-## Demo logins
+The first time, Vercel asks you to sign in and name the project.
 
-All accounts share the password `archer-demo` (stored as a hash in `members.password_hash`).
+## Demo logins (for the real app later)
 
-- Member: `catherine@archer.test` (Catherine Hale). Built for the Home screen: 2 of 3 attended this quarter, 2 upcoming reservations, 1 cancellation, 1 waitlist spot.
+The demo doesn't need a login. The database still has sign-in details for when real sign-in gets built. Every account uses the password `archer-demo`.
+
+- Member: `catherine@archer.test` (Catherine Hale). She has 2 of 3 experiences attended this quarter, 2 upcoming reservations, 1 cancellation and 1 waitlist spot.
 - Admin: `admin@archer.test` (Gina).
 
-## Rules built in
+## Rules built into the data
 
-- No onboarding in the app. Members apply on the website; accounts exist once approved (`verified_at`, `confidentiality_signed_at`).
-- Each partner in a couple has their own account, linked by `partner_id`. They reserve, pay and are counted separately.
-- 3 experiences per quarter is per person. Only check-ins count (`reservations.checked_in_at`). See `v_quarter_attendance`.
-- One reservation is for one member. No guests. Full events have a waitlist.
-- Events store times in UTC and show in their chapter's time zone (`chapters.timezone`).
-- Dietary and accessibility notes live in `member_care_notes` (admin and venues only).
-- Initiation ($1,500) and dues ($2,400/yr) are placeholder amounts until Gina sets them.
-
-## Handy views
-
-- `v_quarter_attendance`: attended vs required, per member per quarter
-- `v_event_availability`: capacity, reserved, spots left, waitlist count
-- `v_monthly_statements`: each member's monthly tickets, refunds and dues
-- `v_roster`: what members see of each other, with privacy settings applied
-
-## Clickable demo (no login)
-
-`demo/` is a static, login-free version of the member app, using this data.
-Live at https://archer-demo.vercel.app (Vercel project `archer-demo`).
-
-```bash
-npm run seed && node --no-warnings scripts/export-demo.mjs   # refresh demo/data.json and avatars
-cd demo && npx vercel@latest deploy --prod --yes --scope doranalytics
-```
+- There's no sign-up or onboarding in the app. People apply on the website, and an account exists once Gina approves them.
+- Each partner in a couple has their own account. The two accounts are linked by `partner_id`.
+- The 3 experiences per quarter count per person, and only check-ins count. See `v_quarter_attendance`.
+- A reservation is for one member only, so there are no guests. Full events have a waitlist.
+- Event times are stored in UTC and shown in the chapter's own time zone.
+- Dietary and accessibility notes are visible only to the admin and venues.
+- Initiation ($1,500) and dues ($2,400 a year) are placeholder amounts.

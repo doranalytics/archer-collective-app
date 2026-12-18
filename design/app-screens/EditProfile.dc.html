@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edit profile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=PT+Serif:ital,wght@0,400;0,700;1,400&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F160C}a:hover{color:#583B1F}
+input:focus,select:focus,textarea:focus,button:focus{outline:2px solid #7E7B46;outline-offset:1px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F0EEEB; color: #1F160C; font-family: 'PT Serif', Georgia, serif; display: flex; flex-direction: column; overflow: hidden; position: relative">
+  <div style="padding: 52px 16px 4px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0">
+    <a href="Profile.dc.html" aria-label="Back to my profile" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1F160C"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <span style="font-size: 11px; letter-spacing: 0.18em; color: #6E6B3C; padding-right: 8px">EDIT PROFILE</span>
+  </div>
+  <main style="flex: 1; min-height: 0; overflow-y: auto; padding: 12px 24px 24px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; align-items: center; gap: 16px">
+      <div data-picture-slot style="width: 72px; height: 72px; border-radius: 50%; background: #C8C59E; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #1F160C; flex-shrink: 0">Photo</div>
+      <a href="#" style="font-size: 14px; min-height: 44px; display: flex; align-items: center">Change photo</a>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">First name
+      <input type="text" placeholder="" value="[First]" style="height: 48px; box-sizing: border-box; border: 1px solid #CFC7BB; border-radius: 0; background: #FFFFFF; padding: 0 14px; font-family: 'PT Serif', Georgia, serif; font-size: 16px; color: #1F160C; width: 100%">
+    </label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Last name
+      <input type="text" placeholder="" value="[Last]" style="height: 48px; box-sizing: border-box; border: 1px solid #CFC7BB; border-radius: 0; background: #FFFFFF; padding: 0 14px; font-family: 'PT Serif', Georgia, serif; font-size: 16px; color: #1F160C; width: 100%">
+    </label>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-weight: 400; font-size: 11px; letter-spacing: 0.18em; color: #6E6B3C">HOME CITIES</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <span style="border: 1px solid #1F160C; border-radius: 40px; padding: 7px 8px 7px 14px; font-size: 13px; display: flex; align-items: center; gap: 4px">Los Angeles <button type="button" aria-label="Remove Los Angeles" style="width: 24px; height: 24px; border: 0; background: transparent; cursor: pointer; color: #1F160C; font-size: 16px; line-height: 1">×</button></span>
+        <span style="border: 1px solid #1F160C; border-radius: 40px; padding: 7px 8px 7px 14px; font-size: 13px; display: flex; align-items: center; gap: 4px">[Second city] <button type="button" aria-label="Remove second city" style="width: 24px; height: 24px; border: 0; background: transparent; cursor: pointer; color: #1F160C; font-size: 16px; line-height: 1">×</button></span>
+        <button type="button" style="border: 1px dashed #7E7B46; background: transparent; border-radius: 40px; padding: 7px 14px; font-family: 'PT Serif', Georgia, serif; font-size: 13px; color: #6E6B3C; cursor: pointer; min-height: 36px">+ Add a city</button>
+      </div>
+    </div>
+    <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+      <legend style="padding: 0; margin-bottom: 10px; font-size: 11px; letter-spacing: 0.18em; color: #6E6B3C">INTERESTS · CHOOSE ANY</legend>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{cats}}" as="c" hint-placeholder-count="10">
+          <button type="button" aria-pressed="{{c.on}}" onClick="{{c.toggle}}" style="{{c.style}}">{{c.label}}</button>
+        </sc-for>
+      </div>
+    </fieldset>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Dietary and accessibility notes
+      <textarea rows="3" style="box-sizing: border-box; border: 1px solid #CFC7BB; border-radius: 0; background: #FFFFFF; padding: 12px 14px; font-family: inherit; font-size: 16px; color: #1F160C; width: 100%; resize: none">[Vegetarian · no shellfish]</textarea><span style="font-weight: 400; font-size: 12px; color: #6E6B3C">Shared only with Gina and event venues, never with other members.</span>
+    </label>
+  </main>
+  <div style="flex-shrink: 0; border-top: 1px solid #CFC7BB; padding: 14px 24px 30px; display: flex; flex-direction: column; gap: 10px; background: #F0EEEB">
+    <a href="Profile.dc.html" style="height: 52px; box-sizing: border-box; border-radius: 40px; background: #1F160C; color: #F0EEEB; border: 1px solid #1F160C; display: flex; align-items: center; justify-content: center; font-size: 13px; letter-spacing: 0.14em; text-decoration: none; flex-shrink: 0">SAVE CHANGES</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { on: { 'Arts, culture & ideas': 1, 'Food, dining & conversation': 1, 'Outdoor adventure & nature': 1 } }; }
+  renderVals() {
+    const cats = ["Arts, culture & ideas", "Food, dining & conversation", "Travel & discovery", "Outdoor adventure & nature", "Health, fitness & longevity", "Learning & thought leadership", "Philanthropy & service", "Intimate gatherings & friendship", "Music & performance", "Other"];
+    const base = 'border-radius: 40px; padding: 7px 14px; font-family: \'PT Serif\', Georgia, serif; font-size: 13px; cursor: pointer; min-height: 36px; ';
+    return {
+      cats: cats.map((label) => {
+        const on = !!this.state.on[label];
+        return {
+          label, on,
+          style: base + (on ? 'background: #1F160C; color: #F0EEEB; border: 1px solid #1F160C' : 'background: transparent; color: #1F160C; border: 1px solid #CFC7BB'),
+          toggle: () => { const next = { ...this.state.on }; if (next[label]) delete next[label]; else next[label] = 1; this.setState({ on: next }); }
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

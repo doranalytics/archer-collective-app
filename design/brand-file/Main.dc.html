@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Archer brand board</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=PT+Serif:ital,wght@0,400;0,700;1,400&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#583B1F}a:hover{color:#2E1E0F}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 1880px; box-sizing: border-box; background: #EAE6E1; color: #583B1F; font-family: 'PT Serif', Georgia, serif; display: flex; flex-direction: column">
+
+  <div style="background: #7E7B46; padding: 40px 80px; display: flex; justify-content: space-between; align-items: center">
+    <img src="/_blob/2f57059302178b2f4110a6afc5df6d77" alt="The Archer Collective" style="width: 260px; height: 61px; object-fit: contain">
+    <div style="display: flex; gap: 28px; font-size: 14px; color: #2E1E0F">
+      <span>Brand board</span><span>Sourced from archer-collective.com, Dec 18 2026</span>
+    </div>
+  </div>
+
+  <div style="padding: 72px 80px 40px; display: flex; flex-direction: column; gap: 16px">
+    <h1 style="margin: 0; font-family: Marcellus, serif; font-weight: 400; font-size: 80px; line-height: 1.05; letter-spacing: -0.02em; color: #2E1E0F">A higher standard<br>for connection.</h1>
+    <p style="margin: 0; font-size: 20px; line-height: 1.5; max-width: 760px">The look, type, and voice pulled from Gina's live site, ready to carry into the member app. Thoughtful, inviting, premium, human, and optimistic.</p>
+  </div>
+
+  <div style="padding: 24px 80px; display: flex; flex-direction: column; gap: 20px">
+    <h2 style="margin: 0; font-family: Marcellus, serif; font-weight: 400; font-size: 32px; color: #2E1E0F">Color</h2>
+    <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px">
+      <sc-for list="{{swatches}}" as="s" hint-placeholder-count="6">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <div style="height: 150px; border-radius: 12px; background: {{s.hex}}; border: 1px solid rgba(88,59,31,0.15)"></div>
+          <div style="font-family: Marcellus, serif; font-size: 20px; color: #2E1E0F">{{s.name}}</div>
+          <div style="font-size: 14px; line-height: 1.45">{{s.hex}} · {{s.role}}</div>
+        </div>
+      </sc-for>
+    </div>
+    <p style="margin: 0; font-size: 13px; font-style: italic">Exact values read from the site's styles, except Arch gold, which is sampled from the logo in the founder video. Confirm it against Gina's logo files.</p>
+  </div>
+
+  <div style="padding: 40px 80px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px">
+    <div style="display: flex; flex-direction: column; gap: 18px">
+      <h2 style="margin: 0; font-family: Marcellus, serif; font-weight: 400; font-size: 32px; color: #2E1E0F">Type</h2>
+      <div style="background: #E5E0DA; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+        <div style="font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase">Display · Marcellus 400</div>
+        <div style="font-family: Marcellus, serif; font-size: 64px; line-height: 1.06; letter-spacing: -0.02em; color: #2E1E0F">Aa Archer</div>
+        <div style="font-size: 14px; line-height: 1.6">H1 80px / 1.06, tracking −2%<br>H3 42px / 1.14 · H4 29px / 1.17<br>Used for headlines and the large centred statements.</div>
+      </div>
+      <div style="background: #E5E0DA; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+        <div style="font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase">Body · PT Serif 400 / 700</div>
+        <div style="font-size: 18px; line-height: 1.6"><strong style="text-decoration: underline">Proximity</strong><br>Connection begins with showing up. Through curated, in-person experiences, Archer creates opportunities to meet new people.</div>
+        <div style="font-size: 14px; line-height: 1.6">Body 16–18px / 1.6. Nav and buttons also use PT Serif.</div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 18px">
+      <h2 style="margin: 0; font-family: Marcellus, serif; font-weight: 400; font-size: 32px; color: #2E1E0F">Elements</h2>
+      <div style="background: #E5E0DA; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 22px">
+        <div style="font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase">Pill buttons · 300px radius</div>
+        <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: center">
+          <a href="#" style="background: #583B1F; color: #EAE6E1; border-radius: 300px; padding: 16px 32px; font-size: 15px; text-decoration: none">LEARN MORE</a>
+          <a href="#" style="background: #C2BFCB; color: #583B1F; border-radius: 300px; padding: 16px 32px; font-size: 15px; text-decoration: none">CONTACT</a>
+          <a href="#" style="background: #B49E55; color: #2E1E0F; border-radius: 300px; padding: 16px 32px; font-size: 15px; text-decoration: none">RESERVE</a>
+        </div>
+        <div style="font-size: 13px; color: #583B1F">The gold button is a proposed app addition, not on the site today.</div>
+      </div>
+      <div style="background: #E5E0DA; border-radius: 16px; padding: 32px 0 0; display: flex; flex-direction: column; gap: 16px; overflow: hidden">
+        <div style="padding: 0 32px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase">Wave section divider, brown keyline</div>
+        <svg viewBox="0 0 600 90" width="100%" height="90" preserveAspectRatio="none" aria-hidden="true" style="display: block">
+          <path d="M0 50 C 120 10, 200 20, 300 45 S 500 85, 600 40 L 600 90 L 0 90 Z" fill="#7E7B46"></path>
+          <path d="M0 50 C 120 10, 200 20, 300 45 S 500 85, 600 40" fill="none" stroke="#583B1F" stroke-width="4"></path>
+        </svg>
+      </div>
+      <div style="display: flex; gap: 24px; align-items: center">
+        <div data-picture-slot style="width: 150px; height: 150px; border-radius: 50%; background: #7E7B46; color: #EAE6E1; font-size: 12px; display: flex; align-items: center; justify-content: center; text-align: center">Gathering photo</div>
+        <div style="font-size: 15px; line-height: 1.6">Photos sit in circles or full-bleed. Warm, candid, in-person scenes, and landscapes at golden hour.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding: 40px 80px 80px; display: flex; flex-direction: column; gap: 18px">
+    <h2 style="margin: 0; font-family: Marcellus, serif; font-weight: 400; font-size: 32px; color: #2E1E0F">Voice</h2>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+      <div style="background: #7E7B46; color: #EAE6E1; border-radius: 16px; padding: 28px; font-family: Marcellus, serif; font-size: 26px; line-height: 1.2">Built for the connections no algorithm could make.</div>
+      <div style="background: #583B1F; color: #EAE6E1; border-radius: 16px; padding: 28px; font-family: Marcellus, serif; font-size: 26px; line-height: 1.2">Finding your people shouldn’t be left to chance.</div>
+      <div style="background: #E5E0DA; color: #2E1E0F; border-radius: 16px; padding: 28px; font-family: Marcellus, serif; font-size: 26px; line-height: 1.2">The people you haven’t met. The experiences you haven’t imagined.</div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1880}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      swatches: [
+        { name: 'Deep olive', hex: '#7E7B46', role: 'header, feature bands' },
+        { name: 'Saddle brown', hex: '#583B1F', role: 'text, primary button' },
+        { name: 'Linen', hex: '#EAE6E1', role: 'page ground, light text' },
+        { name: 'Stone', hex: '#E5E0DA', role: 'alt section ground' },
+        { name: 'Heather', hex: '#C2BFCB', role: 'secondary button' },
+        { name: 'Arch gold', hex: '#B49E55', role: 'logo accent (sampled)' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

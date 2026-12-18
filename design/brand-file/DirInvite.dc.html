@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Direction 4, Invite</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=PT+Serif:ital,wght@0,400;0,700;1,400&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2A1D10}a:hover{color:#583B1F}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3E3D6; color: #2A1D10; font-family: 'PT Serif', Georgia, serif; display: flex; flex-direction: column; overflow: hidden">
+  <div style="padding: 56px 20px 12px; display: flex; justify-content: space-between; align-items: center">
+    <span style="font-family: Marcellus, serif; font-size: 26px; font-style: italic">Hi, [Name]</span>
+    <a href="#" aria-label="My profile" style="width: 44px; height: 44px; border-radius: 50%; background: #B49E55; border: 3px solid #FFFFFF; box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 12px; color: #2A1D10">[ME]</a>
+  </div>
+
+  <div style="padding: 0 20px; flex: 1; display: flex; flex-direction: column; gap: 14px; overflow: hidden">
+    <div style="background: #583B1F; color: #F3E3D6; border-radius: 28px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+      <span style="align-self: flex-start; background: #B49E55; color: #2A1D10; border-radius: 20px; padding: 5px 12px; font-size: 12px; font-weight: 700">You're going</span>
+      <span style="font-family: Marcellus, serif; font-size: 36px; line-height: 1.02">A private evening at LACMA</span>
+      <span style="font-size: 14px; font-style: italic">Thursday [DATE] · 7 PM · Los Angeles</span>
+      <div style="display: flex; align-items: center; gap: 10px">
+        <div style="display: flex">
+          <span style="width: 32px; height: 32px; border-radius: 50%; background: #C2BFCB; border: 2px solid #583B1F"></span>
+          <span style="width: 32px; height: 32px; border-radius: 50%; background: #7E7B46; border: 2px solid #583B1F; margin-left: -10px"></span>
+          <span style="width: 32px; height: 32px; border-radius: 50%; background: #E5E0DA; border: 2px solid #583B1F; margin-left: -10px"></span>
+        </div>
+        <span style="font-size: 13px">[Ana], [Ray], [Lee] + 6 other members</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <a href="#" style="background: #F3E3D6; color: #2A1D10; border-radius: 22px; padding: 12px 0; text-align: center; font-size: 13px; font-weight: 700; text-decoration: none">Add to calendar</a>
+        <a href="#" style="border: 1.5px solid #F3E3D6; color: #F3E3D6; border-radius: 22px; padding: 12px 0; text-align: center; font-size: 13px; text-decoration: none">Details</a>
+      </div>
+    </div>
+
+    <div style="background: #FFFFFF; border-radius: 22px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center">
+      <span style="font-size: 14px">This quarter</span>
+      <span style="display: flex; gap: 6px; align-items: center">
+        <span style="width: 26px; height: 26px; border-radius: 50%; background: #7E7B46"></span>
+        <span style="width: 26px; height: 26px; border-radius: 50%; background: #7E7B46"></span>
+        <span style="width: 26px; height: 26px; border-radius: 50%; border: 2px dashed #7E7B46; box-sizing: border-box"></span>
+        <span style="font-size: 14px; font-weight: 700; margin-left: 4px">2 of 3</span>
+      </span>
+    </div>
+
+    <h1 style="margin: 4px 0 0; font-family: Marcellus, serif; font-weight: 400; font-size: 20px">You're invited</h1>
+    <a href="#" style="background: #7E7B46; color: #FFFFFF; border-radius: 22px; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; text-decoration: none">
+      <span style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-family: Marcellus, serif; font-size: 19px">Supper in [Venue]</span>
+        <span style="font-size: 12px">[Feb 12] · 12 going · 4 spots left</span>
+      </span>
+      <span style="background: #FFFFFF; color: #2A1D10; border-radius: 18px; padding: 8px 14px; font-size: 12px; font-weight: 700">RSVP</span>
+    </a>
+  </div>
+
+  <nav aria-label="Main" style="margin: 12px 20px 24px; background: #2A1D10; border-radius: 30px; padding: 6px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
+    <a href="#" style="background: #F3E3D6; color: #2A1D10; border-radius: 24px; padding: 13px 0; text-align: center; font-size: 13px; font-weight: 700; text-decoration: none">Home</a>
+    <a href="#" style="color: #F3E3D6; padding: 13px 0; text-align: center; font-size: 13px; text-decoration: none">Feed</a>
+    <a href="#" style="color: #F3E3D6; padding: 13px 0; text-align: center; font-size: 13px; text-decoration: none">Menu</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

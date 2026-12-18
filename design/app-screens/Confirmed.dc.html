@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reservation confirmed</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=PT+Serif:ital,wght@0,400;0,700;1,400&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F160C}a:hover{color:#583B1F}
+input:focus,select:focus,textarea:focus,button:focus{outline:2px solid #7E7B46;outline-offset:1px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F0EEEB; color: #1F160C; font-family: 'PT Serif', Georgia, serif; display: flex; flex-direction: column; overflow: hidden; position: relative">
+  <main style="flex: 1; min-height: 0; overflow-y: auto; padding: 0 24px 24px; display: flex; flex-direction: column; gap: 16px">
+    <div style="padding-top: 72px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+      <span style="width: 64px; height: 64px; border-radius: 50%; border: 1px solid #7E7B46; display: flex; align-items: center; justify-content: center; color: #7E7B46"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+      <span style="font-size: 11px; letter-spacing: 0.18em; color: #6E6B3C">RESERVATION CONFIRMED</span>
+      <h1 style="margin: 0; font-family: Marcellus, serif; font-weight: 400; font-size: 34px; line-height: 1.1">You’re going</h1>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5">We’ve emailed your receipt. It counts toward your 3 this quarter once you check in on the night.</p>
+    </div>
+    <div style="display: flex; gap: 14px; align-items: center; padding-bottom: 16px; border-bottom: 1px solid #CFC7BB; border-top: 1px solid #CFC7BB; padding-top: 16px">
+      <div data-picture-slot style="width: 72px; height: 72px; background: #2E2A24; color: #C9C2B6; font-size: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0">Photo</div>
+      <span style="display: flex; flex-direction: column; gap: 3px">
+        <span style="font-family: Marcellus, serif; font-size: 19px; line-height: 1.15">[Experience name]</span>
+        <span style="font-size: 13px; color: #6E6B3C">Thu [Feb 12] · 7:00 PM PT</span>
+        <span style="font-size: 13px; color: #6E6B3C">[Venue] · Los Angeles</span>
+      </span>
+    </div>
+    <a href="#" style="height: 52px; box-sizing: border-box; border-radius: 40px; background: #1F160C; color: #F0EEEB; border: 1px solid #1F160C; display: flex; align-items: center; justify-content: center; font-size: 13px; letter-spacing: 0.14em; text-decoration: none; flex-shrink: 0">ADD TO MY CALENDAR</a>
+    <a href="ReservationDetail.dc.html" style="height: 52px; box-sizing: border-box; border-radius: 40px; background: transparent; color: #1F160C; border: 1px solid #1F160C; display: flex; align-items: center; justify-content: center; font-size: 13px; letter-spacing: 0.14em; text-decoration: none; flex-shrink: 0">VIEW RESERVATION</a>
+    <a href="Home.dc.html" style="align-self: center; font-size: 14px; min-height: 44px; display: flex; align-items: center">Back to Home</a>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

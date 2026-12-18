@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Archer app menu shell</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=PT+Serif:ital,wght@0,400;0,700;1,400&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F160C}a:hover{color:#583B1F}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F0EEEB; color: #1F160C; font-family: 'PT Serif', Georgia, serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="padding: 56px 24px 12px">
+    <h1 style="margin: 0; font-family: Marcellus, serif; font-weight: 400; font-size: 34px; color: #1F160C">Menu</h1>
+  </header>
+
+  <main style="flex: 1; padding: 4px 24px 16px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto">
+    <a href="Profile.dc.html" style="padding: 8px 0; display: flex; align-items: center; gap: 14px; text-decoration: none; color: #1F160C">
+      <div data-picture-slot style="width: 48px; height: 48px; border-radius: 50%; background: #C8C59E; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #1F160C">Photo</div>
+      <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0">
+        <span style="font-family: Marcellus, serif; font-size: 18px; color: #1F160C">[Member name]</span>
+        <span style="font-size: 13px">Member · Los Angeles chapter</span>
+      </span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+    </a>
+
+    <ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #CFC7BB; border-bottom: 1px solid #CFC7BB">
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="12">
+        <li style="{{r.rowStyle}}">
+          <a href="{{r.href}}" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: #1F160C; font-size: 15px">{{r.label}}
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6E6B3C" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+          </a>
+        </li>
+      </sc-for>
+    </ul>
+
+    <a href="Main.dc.html" style="align-self: center; min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 700">Sign out</a>
+  </main>
+
+  <nav aria-label="Main" style="border-top: 1px solid #CFC7BB; padding: 8px 24px 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: center; font-size: 11px; letter-spacing: 0.18em">
+    <a href="Home.dc.html" style="color: #6E6B3C; text-decoration: none; min-height: 44px; display: flex; align-items: center; justify-content: center">HOME</a>
+    <a href="Feed.dc.html" style="color: #6E6B3C; text-decoration: none; min-height: 44px; display: flex; align-items: center; justify-content: center">FEED</a>
+    <a href="Menu.dc.html" style="color: #6E6B3C; text-decoration: none; min-height: 44px; display: flex; align-items: center; justify-content: center">MENU</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const items = [['My reservations','Calendar.dc.html'],['Upcoming experiences','Experiences.dc.html'],['Member roster','Roster.dc.html'],['Privacy','Privacy.dc.html'],['Statements and receipts','Receipt.dc.html'],['Payment method','#'],['Notifications','#'],['Refer someone','#'],['Code of conduct','#'],['Report a concern','#'],['Contact the club','#'],['Settings and security','#']];
+    const labels = items.map((x) => x[0]);
+    return {
+      rows: labels.map((label, i) => ({
+        label, href: items[i][1],
+        rowStyle: i === 0 ? 'border-top: 0' : 'border-top: 1px solid #CFC7BB'
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>
