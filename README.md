@@ -40,3 +40,13 @@ All accounts share the password `archer-demo` (stored as a hash in `members.pass
 - `v_event_availability`: capacity, reserved, spots left, waitlist count
 - `v_monthly_statements`: each member's monthly tickets, refunds and dues
 - `v_roster`: what members see of each other, with privacy settings applied
+
+## Clickable demo (no login)
+
+`demo/` is a static, login-free version of the member app, using this data.
+Live at https://archer-demo.vercel.app (Vercel project `archer-demo`).
+
+```bash
+npm run seed && node --no-warnings scripts/export-demo.mjs   # refresh demo/data.json and avatars
+cd demo && npx vercel@latest deploy --prod --yes --scope doranalytics
+```
