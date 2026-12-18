@@ -1,0 +1,11 @@
+{
+  "name": "archer-app-backend",
+  "private": true,
+  "type": "module",
+  "description": "Local SQLite backend with fake demo data for the Archer Collective member app",
+  "scripts": {
+    "seed": "node --no-warnings scripts/seed.mjs",
+    "db": "sqlite3 db/archer.db"
+  },
+  "engines": { "node": ">=22.13" }
+}
