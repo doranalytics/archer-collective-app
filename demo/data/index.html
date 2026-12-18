@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Archer · Demo database</title>
+<link rel="icon" type="image/png" href="/brand/a-black.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{--bg:#F0EEEB;--ink:#1F160C;--olive:#6E6B3C;--olive2:#7E7B46;--line:#CFC7BB;--sage:#C8C59E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'PT Serif',Georgia,serif;display:grid;grid-template-columns:250px 1fr;height:100vh}
+aside{border-right:1px solid var(--line);overflow-y:auto;padding:24px 16px}
+aside .brand{display:flex;align-items:center;gap:10px;font-family:Marcellus,serif;letter-spacing:.24em;font-size:16px;margin:0 8px 6px;text-decoration:none}
+aside .brand img{height:24px}
+aside p{font-size:12px;color:var(--olive);margin:0 8px 18px;line-height:1.5}
+aside h2{font-weight:400;font-size:10px;letter-spacing:.2em;color:var(--olive);margin:18px 8px 6px}
+aside button{display:flex;justify-content:space-between;width:100%;border:0;background:none;font:inherit;font-size:14px;padding:8px;cursor:pointer;text-align:left;color:var(--ink);min-height:36px}
+aside button:hover{background:#E6E1D8}
+aside button[aria-current=true]{background:var(--ink);color:var(--bg)}
+aside button span:last-child{color:inherit;opacity:.6;font-size:12px}
+main{display:flex;flex-direction:column;min-width:0;min-height:0}
+header{padding:20px 24px 14px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+header h1{margin:0;font-family:Marcellus,serif;font-weight:400;font-size:28px}
+header .meta{color:var(--olive);font-size:13px}
+header input{margin-left:auto;height:40px;border:1px solid var(--line);background:#fff;padding:0 12px;font:inherit;font-size:14px;width:260px}
+.desc{padding:10px 24px;font-size:13px;color:var(--olive);border-bottom:1px solid var(--line)}
+.wrap{flex:1;overflow:auto}
+table{border-collapse:collapse;font-size:13px;min-width:100%}
+th{position:sticky;top:0;background:#E6E1D8;text-align:left;font-weight:700;font-size:11px;letter-spacing:.06em;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+th:hover{background:#DDD7CC}
+td{padding:7px 12px;border-bottom:1px solid #E1DBD1;vertical-align:top;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+tr:hover td{background:#fff}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+td.null{color:#B0A898;font-style:italic}
+td img{width:28px;height:28px;border-radius:50%;object-fit:cover;vertical-align:middle}
+.ref{color:var(--olive);font-size:12px}
+a{color:var(--ink)}
+@media (max-width:760px){body{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:auto}aside{border-right:0;border-bottom:1px solid var(--line);max-height:40vh}header input{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<aside>
+  <a class="brand" href="/"><img src="/brand/a-black.png" alt="">ARCHER</a>
+  <p>The demo database, read-only. All data is fake. <a href="/">Back to the app</a></p>
+  <nav id="nav" aria-label="Tables"></nav>
+</aside>
+<main>
+  <header><h1 id="title"></h1><span class="meta" id="meta"></span>
+    <label style="margin-left:auto"><span style="position:absolute;left:-9999px">Filter rows</span><input id="q" type="search" placeholder="Filter rows"></label></header>
+  <div class="desc" id="desc"></div>
+  <div class="wrap"><table id="t"></table></div>
+</main>
+<script>
+const DESC = {
+  chapters: 'Cities the club runs in. Each event shows in its chapter’s time zone.',
+  categories: 'Experience categories from Gina’s doc, also used as member interests.',
+  members: 'One row per person. Partners in a couple each have their own account (partner_id). Passwords are hidden here.',
+  member_home_cities: 'Which chapters each member calls home.',
+  member_interests: 'Each member’s interests.',
+  privacy_settings: 'What other members can see. hide_from_roster removes them from the member list.',
+  member_care_notes: 'Dietary and accessibility notes. Shared only with the admin and venues.',
+  notification_prefs: 'Which notifications each member gets.',
+  events: 'Experiences. Times are UTC. host_member_id is set for member-hosted gatherings.',
+  reservations: 'One reservation per member per event (no guests). checked_in_at is what counts toward 3 per quarter.',
+  waitlist_entries: 'Members waiting for a spot on a full event.',
+  payments: 'Tickets, refunds, dues and initiation fees. Amounts in cents. Dues amounts are placeholders.',
+  club_letters: 'Gina’s monthly letters. No published_at means draft.',
+  ideas: 'Member-suggested ideas for future events.',
+  idea_votes: 'The +1s on member ideas.',
+  referrals: 'People members referred, and where they are in vetting.',
+  membership_pauses: 'Leave-of-absence requests. Approved pauses skip the 3-per-quarter rule.',
+  reports: 'Private reports to the admin.',
+  blocks: 'Members who blocked another member.',
+  event_feedback: 'Post-event survey answers. Never used for matching.',
+  v_quarter_attendance: 'View: check-ins per member per quarter against the 3 required.',
+  v_event_availability: 'View: capacity, reserved, spots left and waitlist per event.',
+  v_monthly_statements: 'View: each member’s monthly totals, in cents.',
+  v_roster: 'View: what members see of each other, with privacy applied.',
+};
+const MEMBER_COLS = /^(member_id|partner_id|referred_by_id|host_member_id|created_by_id|author_id|referrer_id|reporter_id|subject_id|blocker_id|blocked_id)$/;
+let T, names = {}, events = {}, cur, sort = { i: -1, dir: 1 };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+fetch('/data/tables.json').then((r) => r.json()).then((data) => {
+  T = data;
+  const m = T.find((t) => t.name === 'members'), mi = (c) => m.cols.indexOf(c);
+  m.rows.forEach((r) => (names[r[mi('id')]] = r[mi('first_name')] + ' ' + r[mi('last_name')]));
+  const e = T.find((t) => t.name === 'events');
+  e.rows.forEach((r) => (events[r[e.cols.indexOf('id')]] = r[e.cols.indexOf('title')]));
+  const nav = document.getElementById('nav');
+  nav.innerHTML = '<h2>TABLES</h2>' + T.filter((t) => t.type === 'table').map(btn).join('') + '<h2>VIEWS</h2>' + T.filter((t) => t.type === 'view').map(btn).join('');
+  nav.onclick = (ev) => { const b = ev.target.closest('button'); if (b) show(b.dataset.t); };
+  show(location.hash.slice(1) || 'members');
+});
+function btn(t) { return `<button data-t="${t.name}"><span>${t.name}</span><span>${t.rows.length}</span></button>`; }
+function show(name) {
+  cur = T.find((t) => t.name === name) || T[0]; sort = { i: -1, dir: 1 };
+  history.replaceState(null, '', '#' + cur.name);
+  document.querySelectorAll('#nav button').forEach((b) => b.setAttribute('aria-current', b.dataset.t === cur.name));
+  document.getElementById('title').textContent = cur.name;
+  document.getElementById('desc').textContent = DESC[cur.name] || '';
+  document.getElementById('q').value = '';
+  draw();
+}
+function cell(c, v) {
+  if (v === null || v === undefined) return '<td class="null">null</td>';
+  if (c === 'avatar_path') return `<td><img src="/${esc(v)}" alt="" loading="lazy"> <span class="ref">${esc(v)}</span></td>`;
+  let extra = '';
+  if (MEMBER_COLS.test(c) && names[v]) extra = ` <span class="ref">${esc(names[v])}</span>`;
+  if (c === 'event_id' && events[v]) extra = ` <span class="ref">${esc(events[v])}</span>`;
+  if (/_cents$/.test(c)) extra = ` <span class="ref">$${(v / 100).toLocaleString()}</span>`;
+  const num = typeof v === 'number';
+  return `<td class="${num && !extra ? 'num' : ''}" title="${esc(v)}">${esc(v)}${extra}</td>`;
+}
+function draw() {
+  const q = document.getElementById('q').value.toLowerCase();
+  let rows = q ? cur.rows.filter((r) => r.some((v) => v !== null && String(v).toLowerCase().includes(q)) || (r.some((v, i) => MEMBER_COLS.test(cur.cols[i]) && (names[v] || '').toLowerCase().includes(q)))) : cur.rows.slice();
+  if (sort.i >= 0) rows.sort((a, b) => (a[sort.i] > b[sort.i] ? 1 : a[sort.i] < b[sort.i] ? -1 : 0) * sort.dir);
+  document.getElementById('meta').textContent = `${rows.length} of ${cur.rows.length} rows · ${cur.cols.length} columns`;
+  const shown = rows.slice(0, 1000);
+  document.getElementById('t').innerHTML = `<thead><tr>${cur.cols.map((c, i) => `<th data-i="${i}" aria-sort="${sort.i === i ? (sort.dir > 0 ? 'ascending' : 'descending') : 'none'}">${esc(c)}${sort.i === i ? (sort.dir > 0 ? ' ↑' : ' ↓') : ''}</th>`).join('')}</tr></thead>
+    <tbody>${shown.map((r) => `<tr>${r.map((v, i) => cell(cur.cols[i], v)).join('')}</tr>`).join('')}</tbody>`;
+}
+document.getElementById('q').oninput = draw;
+document.getElementById('t').onclick = (ev) => { const th = ev.target.closest('th'); if (!th) return; const i = +th.dataset.i; sort = { i, dir: sort.i === i ? -sort.dir : 1 }; draw(); };
+</script>
+</body>
+</html>
