@@ -84,7 +84,7 @@
         <span class="serif" style="font-size:19px">${esc(e.title)}</span>
         <span class="small muted">${esc(e.venue_name)}${myStatus(e) === 'waitlist' ? ' · On the waitlist' : ''}</span></span>${chev}</a></li>`).join('')
       : '';
-    return page(`<header class="top"><a class="wordmark" href="#/">ARCHER</a><a href="#/me" aria-label="My profile">${avatar(me)}</a></header>`, `
+    return page(`<header class="top"><a class="wordmark" href="#/" aria-label="Archer home"><img src="brand/a-black.png" alt="" height="30"><span>ARCHER</span></a><a href="#/me" aria-label="My profile">${avatar(me)}</a></header>`, `
       <h1>Good ${hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : 'evening'}, ${esc(me.first_name)}</h1>
       <div style="display:flex;flex-direction:column;gap:10px" class="rule">
         <div class="between"><span class="label">This quarter</span><span class="serif" style="font-size:22px">${n} <span class="muted">of 3 attended</span></span></div>

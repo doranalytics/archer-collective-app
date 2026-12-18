@@ -71,3 +71,6 @@ textarea.input{height:96px;padding:12px 14px;resize:none}
 .vote[aria-pressed=true]{background:var(--olive2);border-color:var(--olive2);color:#fff}
 .letter p{margin:0;line-height:1.6;font-size:15px}
 .empty{padding:22px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.about .mark{display:block;height:auto;margin:0 0 20px}
+.wordmark{display:inline-flex;align-items:center;gap:12px;min-height:44px}
+.wordmark img{height:30px;width:auto}
