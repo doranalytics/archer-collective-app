@@ -336,6 +336,23 @@
   }
   let tt;
   function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => (t.hidden = true), 2600); }
+  // ---------- splash ----------
+  const splash = document.getElementById('splash');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let splashTimer;
+  function hideSplash() { if (splash.classList.contains('gone')) return; splash.classList.add('leaving'); clearTimeout(splashTimer); setTimeout(() => splash.classList.add('gone'), 600); }
+  function showSplash() {
+    splash.classList.remove('gone', 'leaving');
+    splash.style.animation = 'none'; void splash.offsetWidth; splash.style.animation = '';
+    splash.querySelectorAll('*').forEach((el) => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; });
+    clearTimeout(splashTimer);
+    splashTimer = setTimeout(() => splash.classList.add('gone'), reduce.matches ? 2500 : 5300);
+    if (reduce.matches) splash.style.animation = 'none';
+  }
+  splash.addEventListener('click', hideSplash);
+  splash.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hideSplash(); } });
+  document.getElementById('replay').onclick = showSplash;
+  showSplash();
   window.addEventListener('hashchange', render);
   render();
 })();

@@ -20,9 +20,22 @@
     <img class="mark" src="brand/wordmark-black.png" alt="The Archer Collective" width="220">
     <p>Clickable demo of the member app. You are signed in as <strong>Catherine Hale</strong>, a Los Angeles member.</p>
     <p>Every name, photo, event and payment here is made up. Reserving, waitlists and +1s work, and nothing is charged.</p>
+    <button type="button" class="link" id="replay">Replay the splash screen</button><br>
     <button type="button" class="link" id="reset">Reset the demo</button>
   </aside>
-  <div class="phone"><div id="app" class="app" aria-live="polite"></div></div>
+  <div class="phone"><div class="app-wrap">
+    <div id="app" class="app" aria-live="polite"></div>
+    <div id="splash" class="splash" role="button" tabindex="0" aria-label="Welcome to The Archer Collective. Tap to enter.">
+      <div class="splash-glow" aria-hidden="true"></div>
+      <div class="splash-center">
+        <img class="splash-a" src="brand/a-black.png" alt="">
+        <div class="splash-word" aria-hidden="true"><span class="splash-the">THE ARCHER</span><span class="splash-col">COLLECTIVE</span></div>
+        <p class="splash-line"><em>You’ve arrived.</em></p>
+        <p class="splash-sub">A higher standard for connection.</p>
+      </div>
+      <span class="splash-tap" aria-hidden="true">TAP TO ENTER</span>
+    </div>
+  </div></div>
 </div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="app.js"></script>
